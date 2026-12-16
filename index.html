@@ -1,769 +1,1208 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth" data-theme="historic">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Educação na China — Cultura, Sociedade e Equidade</title>
-    <!-- Carregando Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Carregando fontes elegantes para leitura tranquila -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Noto Serif SC', 'serif'],
-                    },
-                    colors: {
-                        chinaRed: '#B91C1C',      /* Vermelho vibrante para o hub superior */
-                        chinaRedDeep: '#7F1D1D',  /* Vermelho escuro para letras e destaques */
-                        chinaInk: '#450A0A',      /* Tom bordô profundo para leitura confortável */
-                        chinaSoft: '#FEF2F2',     /* Fundo rosado muito sutil para cartões */
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educação na China — Cultura, Jornada e Equidade</title>
+
+  <!-- Fontes Monumentais e Literárias (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Oswald:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       VARIÁVEIS CROMÁTICAS & TEMAS DE ACESSIBILIDADE
+       ===================================================================== */
+    :root {
+      --paper-bg: #F5EBD6;
+      --paper-card: #FBF5E6;
+      --paper-alt: #EFE2C6;
+      --red-rev: #C8161D;
+      --red-deep: #A30F14;
+      --red-border: #8F1109;
+      --red-dark: #7A080C;
+      --gold-solar: #F7C217;
+      --gold-deep: #E8A812;
+      --green-banner: #1D5B34;
+      --green-olive: #3B4D2B;
+      --ink-main: #5A0C10;
+      --ink-body: #3D1414;
+      --ink-muted: #6E2E2E;
+      --shadow-red: #8F1109;
+      --shadow-green: #1D5B34;
+      --font-scale: 1;
+    }
+
+    /* Tema: Carmim Noturno */
+    [data-theme="night"] {
+      --paper-bg: #1B0708;
+      --paper-card: #280B0D;
+      --paper-alt: #330E11;
+      --red-rev: #B8141B;
+      --red-deep: #8C0D12;
+      --red-border: #E8A812;
+      --red-dark: #540508;
+      --gold-solar: #F7C217;
+      --gold-deep: #FFD54F;
+      --green-banner: #2E8B57;
+      --green-olive: #3F704D;
+      --ink-main: #F7C217;
+      --ink-body: #F5EBD6;
+      --ink-muted: #E0C7A8;
+      --shadow-red: #0D0203;
+      --shadow-green: #0D0203;
+    }
+
+    /* Tema: Alto Contraste */
+    [data-theme="contrast"] {
+      --paper-bg: #FFFFFF;
+      --paper-card: #FFFFFF;
+      --paper-alt: #F4F4F4;
+      --red-rev: #990000;
+      --red-deep: #7A0000;
+      --red-border: #000000;
+      --red-dark: #4A0000;
+      --gold-solar: #FFCC00;
+      --gold-deep: #CC9900;
+      --green-banner: #004D1A;
+      --green-olive: #003311;
+      --ink-main: #000000;
+      --ink-body: #000000;
+      --ink-muted: #222222;
+      --shadow-red: #000000;
+      --shadow-green: #000000;
+    }
+
+    /* =====================================================================
+       BASE TIPOGRÁFICA E TEXTURA DE PAPEL LITOGRÁFICO
+       ===================================================================== */
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-body);
+      font-family: 'Source Serif 4', Georgia, serif;
+      line-height: 1.75;
+      background-image:
+        radial-gradient(rgba(143, 17, 9, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(29, 91, 52, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      overflow-x: hidden;
+    }
+
+    .font-monument {
+      font-family: 'Oswald', 'Noto Serif SC', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    .font-hanzi {
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    /* =====================================================================
+       CABEÇALHO MONUMENTAL (SUNBURST 光芒万丈 & HENGFU 横幅)
+       ===================================================================== */
+    .hengfu-banner {
+      background-color: var(--red-dark);
+      border-bottom: 3px solid var(--gold-solar);
+      color: var(--gold-solar);
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      font-size: 0.85rem;
+    }
+
+    .sunburst-hub {
+      position: relative;
+      background-color: var(--red-rev);
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(247, 194, 23, 0.32) 0%, rgba(200, 22, 29, 0.1) 42%, rgba(122, 8, 12, 0.88) 100%),
+        repeating-conic-gradient(
+          from 0deg at 50% 42%,
+          rgba(247, 194, 23, 0.22) 0deg 7.5deg,
+          rgba(200, 22, 29, 0.0) 7.5deg 15deg
+        );
+      color: #FFFDF5;
+      border-bottom: 5px solid var(--gold-solar);
+      overflow: hidden;
+    }
+
+    /* Barra de Navegação com Carimbo Yinzhang (印章) */
+    .poster-nav {
+      background-color: rgba(122, 8, 12, 0.92);
+      border-bottom: 2px solid var(--gold-solar);
+      backdrop-filter: blur(4px);
+    }
+
+    .yinzhang-seal {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 1fr);
+      width: 44px;
+      height: 44px;
+      border: 2.5px solid var(--gold-solar);
+      background-color: var(--red-rev);
+      color: var(--gold-solar);
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: 0.85rem;
+      line-height: 1;
+      align-items: center;
+      justify-items: center;
+      padding: 2px;
+      box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .nav-link-poster {
+      color: #FFF8E7;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.75rem;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link-poster:hover {
+      border-color: var(--gold-solar);
+      background-color: rgba(247, 194, 23, 0.16);
+      color: var(--gold-solar);
+    }
+
+    .nav-link-highlight {
+      background-color: var(--gold-solar);
+      color: var(--red-dark);
+      font-weight: 700;
+      border: 1.5px solid var(--gold-solar);
+    }
+
+    .nav-link-highlight:hover {
+      background-color: #FFFDF5;
+      color: var(--red-dark);
+    }
+
+    /* Controles Discretos de Acessibilidade */
+    .a11y-btn {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFF8E7;
+      border: 1px solid rgba(247, 194, 23, 0.55);
+      padding: 0.22rem 0.5rem;
+      font-size: 0.75rem;
+      font-family: 'Oswald', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .a11y-btn:hover,
+    .a11y-btn.active {
+      background-color: var(--gold-solar);
+      color: var(--red-dark);
+      font-weight: 700;
+    }
+
+    /* Moldura de Cartaz de Honra para a Foto do Hero */
+    .honor-frame {
+      border: 4px solid var(--gold-solar);
+      outline: 3px solid var(--red-dark);
+      background-color: var(--red-dark);
+      box-shadow: 8px 8px 0px rgba(61, 4, 6, 0.75);
+      padding: 0.5rem;
+    }
+
+    /* =====================================================================
+       CARTÕES, DIVISORES, IMAGENS E TABELAS (ESTILO CARTAZ / DOCUMENTO)
+       ===================================================================== */
+    .poster-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .poster-divider::before,
+    .poster-divider::after {
+      content: "";
+      flex: 1;
+      height: 5px;
+      border-top: 2px solid var(--red-border);
+      border-bottom: 1.5px solid var(--red-border);
+    }
+
+    .poster-divider span {
+      color: var(--red-rev);
+      font-size: 1.35rem;
+      line-height: 1;
+      text-shadow: 1px 1px 0px var(--gold-solar);
+    }
+
+    .poster-card {
+      background-color: var(--paper-card);
+      border: 2px solid var(--red-border);
+      box-shadow: 6px 6px 0px var(--shadow-red);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .poster-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px var(--shadow-red);
+    }
+
+    .poster-card-green {
+      background-color: var(--paper-card);
+      border: 2px solid var(--green-banner);
+      box-shadow: 6px 6px 0px var(--shadow-green);
+    }
+
+    .kicker-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--green-banner);
+      color: #FFFDF5;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.78rem;
+      padding: 0.28rem 0.75rem;
+      border: 1.5px solid var(--green-olive);
+    }
+
+    /* Filtro Litográfico Quente nas Fotografias */
+    .litho-img {
+      filter: sepia(16%) contrast(1.06) saturate(1.08);
+      transition: filter 0.35s ease, transform 0.5s ease;
+    }
+
+    .litho-img:hover {
+      filter: sepia(0%) contrast(1) saturate(1);
+    }
+
+    .archive-caption {
+      background-color: var(--paper-alt);
+      border-top: 2px solid var(--red-border);
+      color: var(--ink-main);
+      font-size: 0.88rem;
+      padding: 0.85rem 1rem;
+    }
+
+    /* Botões de Abas */
+    .poster-tab {
+      background-color: var(--paper-card);
+      color: var(--ink-main);
+      border: 2px solid var(--red-border);
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.65rem 1.2rem;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--shadow-red);
+      transition: all 0.18s ease;
+    }
+
+    .poster-tab:hover {
+      background-color: var(--paper-alt);
+      transform: translate(-1px, -1px);
+    }
+
+    .poster-tab.active {
+      background-color: var(--red-rev);
+      color: var(--gold-solar);
+      border-color: var(--red-dark);
+      box-shadow: 3px 3px 0px var(--red-dark);
+    }
+
+    /* Placas de Honra (KPIs dos Indicadores) */
+    .honor-kpi {
+      background: linear-gradient(180deg, var(--red-rev) 0%, var(--red-deep) 100%);
+      color: #FFFDF5;
+      border: 3px double var(--gold-solar);
+      outline: 2px solid var(--red-dark);
+      box-shadow: 5px 5px 0px var(--shadow-red);
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .honor-kpi-star {
+      color: var(--gold-solar);
+      font-size: 1.05rem;
+      margin-right: 0.3rem;
+    }
+
+    /* Tabelas de Documento Oficial */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--paper-card);
+      border: 2px solid var(--red-border);
+      font-size: 0.95rem;
+    }
+
+    .doc-table thead th {
+      background-color: var(--red-deep);
+      color: var(--gold-solar);
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-bottom: 3px solid var(--gold-solar);
+    }
+
+    .doc-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1.5px solid rgba(143, 17, 9, 0.25);
+      color: var(--ink-body);
+    }
+
+    .doc-table tbody tr:hover {
+      background-color: var(--paper-alt);
+    }
+
+    /* Blocos de Lista Social e Equidade */
+    .dossier-item {
+      background-color: var(--paper-card);
+      border: 2px solid var(--red-border);
+      border-left: 7px solid var(--red-rev);
+      padding: 1.15rem 1.35rem;
+      box-shadow: 4px 4px 0px var(--shadow-red);
+    }
+
+    .dossier-item-green {
+      background-color: var(--paper-card);
+      border: 2px solid var(--green-banner);
+      border-left: 7px solid var(--green-banner);
+      padding: 1.15rem 1.35rem;
+      box-shadow: 4px 4px 0px var(--shadow-green);
+    }
+
+    /* Faixa de Slogan do Rodapé */
+    .slogan-footer {
+      background-color: var(--paper-card);
+      border-top: 5px solid var(--red-rev);
+      border-bottom: 8px solid var(--green-banner);
+      box-shadow: inset 0 4px 0 var(--gold-solar);
+    }
+  </style>
 </head>
-<body class="bg-white text-chinaRedDeep antialiased selection:bg-red-100 selection:text-chinaRedDeep">
+<body class="antialiased">
 
-    <!-- ===================================================================== -->
-    <!-- HUB SUPERIOR (CABEÇALHO E HERO EM VERMELHO)                           -->
-    <!-- ===================================================================== -->
-    <header class="bg-gradient-to-br from-red-700 via-red-800 to-red-900 text-white shadow-lg">
-        <!-- Barra de Navegação Superior -->
-        <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between border-b border-red-600/40">
-            <a href="#" class="flex items-center gap-3 group">
-                <span class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center font-serif text-xl font-bold border border-white/25 group-hover:bg-white group-hover:text-red-800 transition-colors">
-                    学
-                </span>
-                <div>
-                    <span class="block font-semibold tracking-wide text-lg leading-tight">Educação na China</span>
-                    <span class="block text-xs text-red-200 font-light">Tradição, Sociedade & Futuro</span>
-                </div>
-            </a>
+  <!-- ======================================================================= -->
+  <!-- FAIXA SUPERIOR HENGFU (横幅)                                            -->
+  <!-- ======================================================================= -->
+  <div class="hengfu-banner font-hanzi">
+    ★ 中国教育 · 人民为本 · 薪火相传 ★
+  </div>
 
-            <!-- Links do Hub -->
-            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-red-100">
-                <a href="#pilares" class="hover:text-white transition-colors py-2">Pilares & Cultura</a>
-                <a href="#jornada" class="hover:text-white transition-colors py-2">A Jornada Escolar</a>
-                <a href="#social" class="hover:text-white transition-colors py-2">Questões Sociais</a>
-                <a href="#politicas" class="hover:text-white transition-colors py-2">Redução de Desigualdades</a>
-                <a href="#indicadores" class="px-3.5 py-1.5 rounded-lg bg-white/15 hover:bg-white hover:text-red-800 text-white transition-all border border-white/25">Indicadores</a>
-            </div>
+  <!-- ======================================================================= -->
+  <!-- BARRA DE NAVEGAÇÃO FIXA & CONTROLES DE ACESSIBILIDADE                   -->
+  <!-- ======================================================================= -->
+  <nav class="poster-nav sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marca com Selo Yinzhang -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="yinzhang-seal" aria-hidden="true">
+          <span>中</span><span>国</span>
+          <span>教</span><span>育</span>
+        </div>
+        <div>
+          <span class="block font-monument text-lg sm:text-xl font-bold uppercase text-white leading-tight tracking-wide">
+            Educação na China
+          </span>
+          <span class="block text-xs text-yellow-300 font-semibold tracking-wider uppercase">
+            Cultura · Jornada · Equidade
+          </span>
+        </div>
+      </a>
 
-            <!-- Botão Menu Mobile -->
-            <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-        </nav>
+      <!-- Links Desktop -->
+      <div class="hidden lg:flex items-center gap-2">
+        <a href="#cultura" class="nav-link-poster">Cultura & Valores</a>
+        <a href="#jornada" class="nav-link-poster">Jornada Escolar</a>
+        <a href="#social" class="nav-link-poster">Questões Sociais</a>
+        <a href="#equidade" class="nav-link-poster">Equidade</a>
+        <a href="#indicadores" class="nav-link-poster nav-link-highlight">★ Indicadores</a>
+      </div>
 
-        <!-- Menu Mobile Expansível -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-5 pt-2 space-y-2 bg-red-900/90 border-b border-red-700">
-            <a href="#pilares" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-red-100">Pilares & Cultura</a>
-            <a href="#jornada" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-red-100">A Jornada Escolar</a>
-            <a href="#social" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-red-100">Questões Sociais</a>
-            <a href="#politicas" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 text-red-100">Redução de Desigualdades</a>
-            <a href="#indicadores" class="block py-2.5 px-3 rounded-lg bg-white/15 text-white font-semibold">Indicadores</a>
+      <!-- Controles Discretos de Acessibilidade + Menu Mobile -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1" role="group" aria-label="Alternar tema visual">
+          <button onclick="setTheme('historic', this)" class="a11y-btn theme-btn active" title="Tema Cartaz Histórico">Cartaz</button>
+          <button onclick="setTheme('night', this)" class="a11y-btn theme-btn" title="Tema Carmim Noturno">Noturno</button>
+          <button onclick="setTheme('contrast', this)" class="a11y-btn theme-btn" title="Tema Alto Contraste">Contraste</button>
         </div>
 
-        <!-- Conteúdo Principal do Hub Superior -->
-        <div class="max-w-6xl mx-auto px-6 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs uppercase tracking-widest text-red-100">
-                    <span>Panorama Educacional</span>
-                    <span>•</span>
-                    <span class="font-serif">尊师重教</span>
-                </div>
-                
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
-                    O saber como ponte para a harmonia e o desenvolvimento social
-                </h1>
-                
-                <p class="text-base sm:text-lg text-red-100/95 leading-relaxed font-light max-w-2xl">
-                    Na China, a escola é muito mais do que um espaço de aprendizado técnico: ela representa uma herança milenar de valorização do estudo, disciplina coletiva e busca constante por equilíbrio entre excelência acadêmica e inclusão social.
-                </p>
-
-                <!-- Atalhos rápidos dentro do Hub -->
-                <div class="pt-2 flex flex-wrap gap-3">
-                    <a href="#jornada" class="px-6 py-3 rounded-xl bg-white text-red-800 font-semibold text-sm shadow-md hover:bg-red-50 transition-all">
-                        Explorar o Sistema
-                    </a>
-                    <a href="#politicas" class="px-6 py-3 rounded-xl bg-red-950/40 text-white border border-white/25 font-medium text-sm hover:bg-white/15 transition-all">
-                        Políticas de Equidade
-                    </a>
-                    <a href="#indicadores" class="px-6 py-3 rounded-xl bg-red-950/40 text-white border border-white/25 font-medium text-sm hover:bg-white/15 transition-all">
-                        Indicadores & Dados
-                    </a>
-                </div>
-            </div>
-
-            <!-- Imagem Destaque no Hub Superior (Arquitetura escolar moderna e acolhedora) -->
-            <div class="lg:col-span-5">
-                <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/15 bg-red-950">
-                    <img 
-                        src="https://upload.wikimedia.org/wikipedia/commons/d/d4/South_China_University_of_Technology_South_Gate.jpg" 
-                        alt="Portão Sul da Universidade de Tecnologia do Sul da China (SCUT)" 
-                        class="w-full h-72 sm:h-80 object-cover object-center hover:scale-105 transition-transform duration-700"
-                        onerror="this.src='https://placehold.co/800x600/991B1B/FFFFFF?text=Educacao+na+China'"
-                    >
-                    <div class="p-4 bg-red-950/90 backdrop-blur-sm text-xs text-red-100 flex items-center justify-between">
-                        <span>Universidade de Tecnologia do Sul da China</span>
-                        <span class="font-serif text-sm text-white">华南理工大学</span>
-                    </div>
-                </div>
-            </div>
+        <div class="flex items-center gap-1" role="group" aria-label="Ajustar tamanho da fonte">
+          <button onclick="changeFont(-0.1)" class="a11y-btn" title="Diminuir fonte">A-</button>
+          <button onclick="resetFont()" class="a11y-btn" title="Fonte padrão">A</button>
+          <button onclick="changeFont(0.1)" class="a11y-btn" title="Aumentar fonte">A+</button>
         </div>
-    </header>
+
+        <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden a11y-btn px-2.5 py-1.5 text-sm">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Expansível -->
+    <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 pt-2 border-t border-yellow-400/30 bg-[#66060A] space-y-2">
+      <div class="flex flex-col gap-1.5">
+        <a href="#cultura" class="nav-link-poster block">Cultura & Valores</a>
+        <a href="#jornada" class="nav-link-poster block">Jornada Escolar</a>
+        <a href="#social" class="nav-link-poster block">Questões Sociais</a>
+        <a href="#equidade" class="nav-link-poster block">Equidade</a>
+        <a href="#indicadores" class="nav-link-poster nav-link-highlight block text-center">★ Indicadores</a>
+      </div>
+      <div class="pt-2 border-t border-yellow-400/20 flex flex-wrap gap-1.5 sm:hidden">
+        <button onclick="setTheme('historic', this)" class="a11y-btn theme-btn active">Cartaz Histórico</button>
+        <button onclick="setTheme('night', this)" class="a11y-btn theme-btn">Carmim Noturno</button>
+        <button onclick="setTheme('contrast', this)" class="a11y-btn theme-btn">Alto Contraste</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- HUB SUPERIOR MONUMENTAL (SUNBURST + HERO + SILHUETA ARQUITETÔNICA)      -->
+  <!-- ======================================================================= -->
+  <header class="sunburst-hub">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <!-- Texto Principal do Hero -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#7A080C] border-2 border-[#F7C217] text-[#F7C217] font-monument text-xs sm:text-sm uppercase tracking-widest">
+          <span>★</span>
+          <span>Panorama Educacional e Social</span>
+          <span class="font-hanzi">尊师重教</span>
+        </div>
+
+        <h1 class="font-monument text-3xl sm:text-4xl md:text-5xl font-bold uppercase leading-tight text-[#FFFDF5] drop-shadow-[3px_3px_0px_#5A0C10]">
+          Aprender como caminho de harmonia e futuro
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#FFF5DC] leading-relaxed max-w-2xl">
+          Na cultura chinesa, estudar vai além da sala de aula: é um compromisso familiar, uma herança milenar de respeito ao conhecimento e o principal instrumento de transformação social do país.
+        </p>
+
+        <div class="pt-3 flex flex-wrap gap-4">
+          <a href="#jornada" class="px-6 py-3 bg-[#F7C217] text-[#7A080C] font-monument font-bold uppercase tracking-wider text-sm border-2 border-[#7A080C] shadow-[4px_4px_0px_#5A0C10] hover:bg-[#FFFDF5] transition-all">
+            ★ Conhecer as Etapas
+          </a>
+          <a href="#indicadores" class="px-6 py-3 bg-[#7A080C]/80 text-[#FFFDF5] font-monument font-semibold uppercase tracking-wider text-sm border-2 border-[#F7C217] shadow-[4px_4px_0px_#5A0C10] hover:bg-[#F7C217] hover:text-[#7A080C] transition-all">
+            Ver Indicadores Oficiais
+          </a>
+        </div>
+      </div>
+
+      <!-- Foto de Abertura em Moldura de Cartaz de Honra -->
+      <div class="lg:col-span-5">
+        <figure class="honor-frame">
+          <div class="overflow-hidden border border-[#F7C217]/60 bg-[#3D1414]">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/d/d4/South_China_University_of_Technology_South_Gate.jpg"
+              alt="Portão Sul da South China University of Technology — Guangzhou"
+              class="w-full h-64 sm:h-72 object-cover litho-img"
+              onerror="this.src='https://placehold.co/800x600/7A080C/F7C217?text=South+China+University+of+Technology'"
+            />
+          </div>
+          <figcaption class="pt-3 pb-1 px-2 text-center text-xs sm:text-sm text-[#FFF5DC] font-semibold flex items-center justify-between gap-2">
+            <span>Portão Sul da South China University of Technology — Guangzhou</span>
+            <span class="font-hanzi text-[#F7C217] shrink-0">华南理工大学</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Silhueta Arquitetônica SVG Monumental (Grande Salão do Povo / Pequim) -->
+    <div class="w-full leading-none relative z-10 pointer-events-none select-none" aria-hidden="true">
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" class="w-full h-14 sm:h-20 md:h-24 block">
+        <!-- Bandeiras Vermelhas e Mastros no Topo -->
+        <g fill="#F7C217">
+          <rect x="460" y="6" width="2" height="26" />
+          <polygon points="462,6 488,12 462,19" fill="#C8161D" stroke="#F7C217" stroke-width="1" />
+          <rect x="520" y="6" width="2" height="26" />
+          <polygon points="522,6 548,12 522,19" fill="#C8161D" stroke="#F7C217" stroke-width="1" />
+          <rect x="918" y="6" width="2" height="26" />
+          <polygon points="920,6 946,12 920,19" fill="#C8161D" stroke="#F7C217" stroke-width="1" />
+          <rect x="978" y="6" width="2" height="26" />
+          <polygon points="980,6 1006,12 980,19" fill="#C8161D" stroke="#F7C217" stroke-width="1" />
+        </g>
+        <!-- Corpo Monumental do Grande Salão do Povo -->
+        <path d="M0,110 L0,88 L180,88 L180,68 L340,68 L340,46 L420,46 L435,32 L1005,32 L1020,46 L1100,46 L1100,68 L1260,68 L1260,88 L1440,88 L1440,110 Z" fill="#5A0C10" />
+        <!-- Colunatas Frontais -->
+        <g fill="#7A080C">
+          <rect x="455" y="52" width="16" height="46" />
+          <rect x="495" y="52" width="16" height="46" />
+          <rect x="535" y="52" width="16" height="46" />
+          <rect x="575" y="52" width="16" height="46" />
+          <rect x="615" y="52" width="16" height="46" />
+          <rect x="655" y="52" width="16" height="46" />
+          <rect x="769" y="52" width="16" height="46" />
+          <rect x="809" y="52" width="16" height="46" />
+          <rect x="849" y="52" width="16" height="46" />
+          <rect x="889" y="52" width="16" height="46" />
+          <rect x="929" y="52" width="16" height="46" />
+          <rect x="969" y="52" width="16" height="46" />
+        </g>
+        <!-- Emblema Central Dourado -->
+        <circle cx="720" cy="48" r="10" fill="#F7C217" />
+        <text x="720" y="52" text-anchor="middle" fill="#7A080C" font-size="12" font-weight="bold">★</text>
+        <!-- Escadaria Base -->
+        <rect x="0" y="98" width="1440" height="12" fill="#3D0608" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CORPO PRINCIPAL (PAPEL LITOGRÁFICO CREME & TINTA VERMELHO ESCURO)       -->
+  <!-- ======================================================================= -->
+  <main>
 
     <!-- ===================================================================== -->
-    <!-- CORPO DO SITE (FUNDO BRANCO COM LETRAS EM VERMELHO ESCURO)            -->
+    <!-- SEÇÃO 1: CULTURA & VALORES                                            -->
     <!-- ===================================================================== -->
-    <main class="bg-white text-chinaRedDeep">
+    <section id="cultura" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="max-w-3xl mb-12">
+        <span class="kicker-seal">★ Identidade e Tradição</span>
+        <h2 class="font-monument text-2xl sm:text-3xl md:text-4xl font-bold uppercase mt-3 text-[var(--ink-main)]">
+          Elementos essenciais da educação chinesa
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed">
+          O cotidiano escolar na China equilibra raízes filosóficas antigas com uma rotina voltada à cooperação, ao cuidado coletivo e à preparação para o mundo contemporâneo.
+        </p>
+      </div>
 
-        <!-- SEÇÃO 1: ELEMENTOS E PILARES DA EDUCAÇÃO CHINESA -->
-        <section id="pilares" class="max-w-6xl mx-auto px-6 py-16 md:py-24">
-            <div class="max-w-3xl mb-12">
-                <span class="text-xs font-semibold uppercase tracking-widest text-red-700">Identidade e Cultura</span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 text-chinaInk">
-                    Elementos fundamentais da cultura escolar
-                </h2>
-                <p class="mt-4 text-base sm:text-lg text-chinaRedDeep/90 leading-relaxed">
-                    Para compreender como as salas de aula chinesas funcionam no dia a dia, é preciso observar os valores históricos que moldam a relação entre alunos, famílias e mestres.
-                </p>
-            </div>
+      <!-- 3 Cards Culturais -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <article class="poster-card p-6 sm:p-7">
+          <div class="w-11 h-11 bg-[var(--red-rev)] text-[#F7C217] border-2 border-[var(--red-dark)] flex items-center justify-center font-hanzi text-2xl font-bold mb-4">
+            志
+          </div>
+          <h3 class="font-monument text-xl font-bold uppercase text-[var(--ink-main)] mb-2">
+            Herança Confuciana e Dedicação
+          </h3>
+          <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+            A tradição de Confúcio ensina que o aperfeiçoamento pessoal pelo estudo constrói uma sociedade mais equilibrada. O esforço contínuo é valorizado pelas famílias como virtude cotidiana.
+          </p>
+        </article>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Pilar 1 -->
-                <article class="p-7 rounded-2xl bg-chinaSoft/60 border border-red-100 hover:border-red-300 transition-all shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-red-800 text-white flex items-center justify-center font-serif text-2xl mb-5">
-                        师
-                    </div>
-                    <h3 class="text-xl font-bold text-chinaInk mb-3">Respeito ao Mestre</h3>
-                    <p class="text-chinaRedDeep/90 leading-relaxed text-sm sm:text-base">
-                        Inspirada na tradição confuciana, a figura do professor ocupa um lugar de honra na sociedade. A sala de aula é guiada pela escuta atenta, pela admiração mútua e pelo compromisso coletivo com o aprendizado.
-                    </p>
-                </article>
+        <article class="poster-card p-6 sm:p-7">
+          <div class="w-11 h-11 bg-[var(--red-rev)] text-[#F7C217] border-2 border-[var(--red-dark)] flex items-center justify-center font-hanzi text-2xl font-bold mb-4">
+            师
+          </div>
+          <h3 class="font-monument text-xl font-bold uppercase text-[var(--ink-main)] mb-2">
+            Prestígio da Figura Docente
+          </h3>
+          <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+            Professores ocupam lugar de profundo respeito social. Mais do que transmitir conteúdos, acompanham de perto o desenvolvimento ético e o bem-estar emocional dos estudantes.
+          </p>
+        </article>
 
-                <!-- Pilar 2 -->
-                <article class="p-7 rounded-2xl bg-chinaSoft/60 border border-red-100 hover:border-red-300 transition-all shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-red-800 text-white flex items-center justify-center font-serif text-2xl mb-5">
-                        文
-                    </div>
-                    <h3 class="text-xl font-bold text-chinaInk mb-3">Língua, Poesia e Trabalho</h3>
-                    <p class="text-chinaRedDeep/90 leading-relaxed text-sm sm:text-base">
-                        Desde os primeiros anos, o currículo une o domínio dos caracteres e do sistema fonético <em>pinyin</em> ao estudo de poesias clássicas, ciências, artes e atividades práticas de cuidado cotidiano e voluntariado.
-                    </p>
-                </article>
+        <article class="poster-card p-6 sm:p-7">
+          <div class="w-11 h-11 bg-[var(--red-rev)] text-[#F7C217] border-2 border-[var(--red-dark)] flex items-center justify-center font-hanzi text-2xl font-bold mb-4">
+            文
+          </div>
+          <h3 class="font-monument text-xl font-bold uppercase text-[var(--ink-main)] mb-2">
+            Rotina Integral e Colaborativa
+          </h3>
+          <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+            Desde os anos iniciais, os alunos participam da organização das salas, praticam exercícios físicos coletivos, caligrafia, artes e atividades ligadas ao cuidado com a comunidade.
+          </p>
+        </article>
+      </div>
 
-                <!-- Pilar 3 -->
-                <article class="p-7 rounded-2xl bg-chinaSoft/60 border border-red-100 hover:border-red-300 transition-all shadow-sm">
-                    <div class="w-12 h-12 rounded-xl bg-red-800 text-white flex items-center justify-center font-serif text-2xl mb-5">
-                        志
-                    </div>
-                    <h3 class="text-xl font-bold text-chinaInk mb-3">Esforço e Dedicação</h3>
-                    <p class="text-chinaRedDeep/90 leading-relaxed text-sm sm:text-base">
-                        Na visão pedagógica chinesa, o sucesso nos estudos não depende apenas de talento inato, mas sobretudo da perseverança diária, da rotina organizada e do apoio constante da família.
-                    </p>
-                </article>
-            </div>
-        </section>
+      <!-- Galeria com 2 Fotografias em Fichas de Arquivo -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+        <figure class="poster-card overflow-hidden flex flex-col">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/0/09/Guangzhou_Tianhe_Huanan_Ligong_Daxue_2024-01-03_14.53.15.jpg"
+            alt="Campus universitário em Tianhe, Guangzhou"
+            class="w-full h-64 object-cover litho-img"
+            onerror="this.src='https://placehold.co/800x500/EFE2C6/7A080C?text=Campus+em+Guangzhou'"
+          />
+          <figcaption class="archive-caption flex-1">
+            <span class="font-monument text-xs uppercase tracking-wider text-[var(--green-banner)] font-bold block mb-1">Arquivo Visual 01 · Guangzhou</span>
+            Ambientes arborizados e espaços de convivência integram a vida acadêmica em Guangzhou.
+          </figcaption>
+        </figure>
 
-        <!-- FAIXA VISUAL COM IMAGENS DAS ESCOLAS -->
-        <section class="max-w-6xl mx-auto px-6 pb-16">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-                <!-- Imagem 2: Campus em Guangzhou (Tianhe) -->
-                <div class="rounded-2xl overflow-hidden border border-red-100 shadow-sm flex flex-col">
-                    <img 
-                        src="https://upload.wikimedia.org/wikipedia/commons/0/09/Guangzhou_Tianhe_Huanan_Ligong_Daxue_2024-01-03_14.53.15.jpg" 
-                        alt="Campus da Universidade de Tecnologia do Sul da China em Tianhe, Guangzhou" 
-                        class="w-full h-64 object-cover"
-                        onerror="this.src='https://placehold.co/800x500/FEF2F2/7F1D1D?text=Campus+em+Guangzhou'"
-                    >
-                    <div class="p-6 bg-white flex-1 flex flex-col justify-between">
-                        <div>
-                            <h4 class="font-bold text-lg text-chinaInk">Integração entre Ciência e Sociedade</h4>
-                            <p class="text-sm text-chinaRedDeep/85 mt-2 leading-relaxed">
-                                Os campi universitários e centros de pesquisa chineses combinam arquitetura moderna com áreas verdes e espaços de convivência, incentivando a formação integral dos estudantes.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+        <figure class="poster-card overflow-hidden flex flex-col">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/8/8a/China_University_of_Labor_Relations_%2820230222115349%29.jpg"
+            alt="China University of Labor Relations"
+            class="w-full h-64 object-cover litho-img"
+            onerror="this.src='https://placehold.co/800x500/EFE2C6/7A080C?text=China+University+of+Labor+Relations'"
+          />
+          <figcaption class="archive-caption flex-1">
+            <span class="font-monument text-xs uppercase tracking-wider text-[var(--green-banner)] font-bold block mb-1">Arquivo Visual 02 · Pequim</span>
+            China University of Labor Relations: foco na formação humana, técnica e social.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-                <!-- Imagem 3: China University of Labor Relations -->
-                <div class="rounded-2xl overflow-hidden border border-red-100 shadow-sm flex flex-col">
-                    <img 
-                        src="https://upload.wikimedia.org/wikipedia/commons/8/8a/China_University_of_Labor_Relations_%2820230222115349%29.jpg" 
-                        alt="Universidade das Relações de Trabalho da China" 
-                        class="w-full h-64 object-cover"
-                        onerror="this.src='https://placehold.co/800x500/FEF2F2/7F1D1D?text=Instituicao+de+Ensino+na+China'"
-                    >
-                    <div class="p-6 bg-white flex-1 flex flex-col justify-between">
-                        <div>
-                            <h4 class="font-bold text-lg text-chinaInk">Educação Voltada ao Trabalho e à Comunidade</h4>
-                            <p class="text-sm text-chinaRedDeep/85 mt-2 leading-relaxed">
-                                Além das ciências exatas, o sistema educacional valoriza instituições dedicadas às relações sociais, ao trabalho e ao desenvolvimento humano, fortalecendo o vínculo entre estudo e prática.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr class="border-red-100 max-w-6xl mx-auto">
-
-        <!-- SEÇÃO 2: A JORNADA EDUCACIONAL (INTERATIVA E SEM EXCESSO DE NÚMEROS) -->
-        <section id="jornada" class="max-w-6xl mx-auto px-6 py-16 md:py-24">
-            <div class="max-w-3xl mb-10">
-                <span class="text-xs font-semibold uppercase tracking-widest text-red-700">Estrutura de Ensino</span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 text-chinaInk">
-                    Como funciona a jornada do estudante
-                </h2>
-                <p class="mt-4 text-base sm:text-lg text-chinaRedDeep/90 leading-relaxed">
-                    O percurso escolar é organizado em etapas bem definidas, equilibrando uma base universal obrigatória com caminhos diversificados na juventude. Selecione cada etapa abaixo para conhecer seus detalhes.
-                </p>
-            </div>
-
-            <!-- Seletor Interativo de Etapas -->
-            <div class="flex flex-wrap gap-3 mb-8" role="tablist">
-                <button onclick="selectStage('infantil')" id="tab-infantil" class="stage-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-red-800 text-white shadow-sm">
-                    Educação Infantil
-                </button>
-                <button onclick="selectStage('obrigatoria')" id="tab-obrigatoria" class="stage-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-chinaSoft text-chinaRedDeep hover:bg-red-100">
-                    Ensino Básico Obrigatório
-                </button>
-                <button onclick="selectStage('medio')" id="tab-medio" class="stage-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-chinaSoft text-chinaRedDeep hover:bg-red-100">
-                    Ensino Médio & Técnico
-                </button>
-                <button onclick="selectStage('superior')" id="tab-superior" class="stage-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-chinaSoft text-chinaRedDeep hover:bg-red-100">
-                    Ensino Superior & Gaokao
-                </button>
-            </div>
-
-            <!-- Painel de Conteúdo da Etapa Selecionada -->
-            <div id="stage-content" class="rounded-2xl border border-red-100 bg-white p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-4">
-                    <span id="stage-badge" class="inline-block px-3 py-1 rounded-full bg-red-50 text-red-800 text-xs font-semibold">
-                        Primeiros Passos • Pré-escola
-                    </span>
-                    <h3 id="stage-title" class="text-2xl sm:text-3xl font-bold text-chinaInk">
-                        Descoberta, socialização e preparo inicial
-                    </h3>
-                    <p id="stage-desc" class="text-chinaRedDeep/90 leading-relaxed text-base">
-                        Antes de iniciar o ensino obrigatório, as crianças frequentam o jardim de infância. Embora não seja uma etapa compulsória, o governo ampliou fortemente a rede pública para garantir que famílias de diferentes rendas tenham acesso a um ambiente estimulante, reduzindo diferenças de aprendizagem logo na entrada da escola primária.
-                    </p>
-                    <ul id="stage-points" class="space-y-2.5 pt-2 text-sm sm:text-base text-chinaRedDeep">
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-red-700 font-bold">•</span>
-                            <span>Foco em brincadeiras educativas, expressão artística e convivência em grupo.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="text-red-700 font-bold">•</span>
-                            <span>Expansão de unidades públicas e regulamentação de mensalidades para apoiar as famílias.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="lg:col-span-5">
-                    <div class="rounded-2xl overflow-hidden border border-red-100">
-                        <img 
-                            id="stage-img"
-                            src="https://upload.wikimedia.org/wikipedia/commons/5/54/Dali_Yunnan_China_Dali-University-02.jpg" 
-                            alt="Campus da Universidade de Dali, em Yunnan" 
-                            class="w-full h-64 sm:h-72 object-cover transition-all duration-500"
-                            onerror="this.src='https://placehold.co/800x600/FEF2F2/7F1D1D?text=Etapa+Educacional'"
-                        >
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 3: QUESTÕES SOCIAIS E DESAFIOS -->
-        <section id="social" class="bg-chinaSoft/50 border-y border-red-100 py-16 md:py-24">
-            <div class="max-w-6xl mx-auto px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <div class="lg:col-span-5 order-2 lg:order-1">
-                        <div class="rounded-2xl overflow-hidden shadow-md border border-red-100 bg-white">
-                            <img 
-                                src="https://upload.wikimedia.org/wikipedia/commons/4/43/North_China_University_of_Technology%2C_south_gate_%2820230222124918%29.jpg" 
-                                alt="Portão Sul da Universidade de Tecnologia do Norte da China (NCUT)" 
-                                class="w-full h-72 object-cover"
-                                onerror="this.src='https://placehold.co/800x600/FEF2F2/7F1D1D?text=Universidade+do+Norte+da+China'"
-                            >
-                            <div class="p-4 text-xs text-chinaRedDeep/80 bg-white border-t border-red-50">
-                                Universidade de Tecnologia do Norte da China: os portões institucionais simbolizam a transição entre a educação básica e a vida acadêmica.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7 space-y-6 order-1 lg:order-2">
-                        <span class="text-xs font-semibold uppercase tracking-widest text-red-700">Dimensão Social</span>
-                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-chinaInk">
-                            Os desafios sociais por trás da sala de aula
-                        </h2>
-                        <p class="text-chinaRedDeep/90 leading-relaxed text-base">
-                            Como um país de dimensões continentais que passou por uma rápida urbanização, a China convive com tensões sociais importantes dentro de seu sistema de ensino, buscando equilibrar mérito individual e justiça social.
-                        </p>
-
-                        <div class="space-y-4 pt-2">
-                            <div class="p-5 rounded-xl bg-white border border-red-100">
-                                <h3 class="font-bold text-chinaInk text-lg">A distância entre o campo e a cidade</h3>
-                                <p class="text-sm text-chinaRedDeep/90 mt-1.5 leading-relaxed">
-                                    As grandes metrópoles do litoral reúnem universidades renomadas e escolas com ampla infraestrutura, enquanto vilarejos rurais do interior enfrentam maiores desafios de distância geográfica e fixação de professores qualificados.
-                                </p>
-                            </div>
-
-                            <div class="p-5 rounded-xl bg-white border border-red-100">
-                                <h3 class="font-bold text-chinaInk text-lg">Famílias migrantes e o sistema Hukou</h3>
-                                <p class="text-sm text-chinaRedDeep/90 mt-1.5 leading-relaxed">
-                                    O registro de domicílio familiar (<em>hukou</em>) vincula os serviços públicos ao local de origem. Trabalhadores que migram para as cidades enfrentam o dilema de levar seus filhos para tentar vagas urbanas ou deixá-los no campo sob os cuidados dos avós.
-                                </p>
-                            </div>
-
-                            <div class="p-5 rounded-xl bg-white border border-red-100">
-                                <h3 class="font-bold text-chinaInk text-lg">Pressão competitiva e bem-estar</h3>
-                                <p class="text-sm text-chinaRedDeep/90 mt-1.5 leading-relaxed">
-                                    A intensa preparação para os exames de transição (<em>Zhongkao</em> e <em>Gaokao</em>) gerou uma corrida por aulas particulares extracurriculares, exigindo atenção do Estado para preservar a saúde emocional e o tempo livre dos jovens.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEÇÃO 4: POLÍTICAS PARA REDUÇÃO DAS DESIGUALDADES -->
-        <section id="politicas" class="max-w-6xl mx-auto px-6 py-16 md:py-24">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-7 space-y-6">
-                    <span class="text-xs font-semibold uppercase tracking-widest text-red-700">Inclusão e Equidade</span>
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-chinaInk">
-                        Políticas públicas para reduzir desigualdades
-                    </h2>
-                    <p class="text-chinaRedDeep/90 leading-relaxed text-base">
-                        Para promover uma sociedade mais harmônica e evitar que a origem financeira ou geográfica defina o futuro das crianças, o governo chinês adotou um conjunto abrangente de políticas focalizadas nas regiões e famílias mais vulneráveis.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-                        <!-- Política 1 -->
-                        <div class="p-6 rounded-2xl border border-red-100 bg-white shadow-sm">
-                            <span class="text-xs font-bold uppercase tracking-wider text-red-700">Acesso Universal</span>
-                            <h3 class="text-lg font-bold text-chinaInk mt-1 mb-2">Gratuidade no Ciclo Básico</h3>
-                            <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                                A abolição completa de taxas escolares e de matrícula durante todo o ensino compulsório garantiu que nenhuma criança ficasse fora da escola por falta de recursos financeiros.
-                            </p>
-                        </div>
-
-                        <!-- Política 2 -->
-                        <div class="p-6 rounded-2xl border border-red-100 bg-white shadow-sm">
-                            <span class="text-xs font-bold uppercase tracking-wider text-red-700">Apoio Rural</span>
-                            <h3 class="text-lg font-bold text-chinaInk mt-1 mb-2">Duas Isenções e Um Subsídio</h3>
-                            <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                                Programa que assegura isenção de taxas, distribuição gratuita de livros didáticos e auxílio financeiro diário para alimentação e moradia de estudantes rurais em regime de internato.
-                            </p>
-                        </div>
-
-                        <!-- Política 3 -->
-                        <div class="p-6 rounded-2xl border border-red-100 bg-white shadow-sm">
-                            <span class="text-xs font-bold uppercase tracking-wider text-red-700">Alívio às Famílias</span>
-                            <h3 class="text-lg font-bold text-chinaInk mt-1 mb-2">Política de "Dupla Redução"</h3>
-                            <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                                Diminuiu a carga de tarefas de casa e restringiu cursos privados lucrativos de reforço, nivelando as condições de estudo e ampliando atividades culturais no contraturno escolar.
-                            </p>
-                        </div>
-
-                        <!-- Política 4 -->
-                        <div class="p-6 rounded-2xl border border-red-100 bg-white shadow-sm">
-                            <span class="text-xs font-bold uppercase tracking-wider text-red-700">Interiorização</span>
-                            <h3 class="text-lg font-bold text-chinaInk mt-1 mb-2">Cotas Regionais e Bolsas</h3>
-                            <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                                Universidades de ponta reservam vagas especiais para jovens de províncias do interior e regiões rurais, acompanhadas de bolsas de estudo, empréstimos e formação gratuita de professores.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Coluna Lateral com Imagem e Reflexão sobre Desenvolvimento -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="rounded-2xl overflow-hidden border border-red-100 shadow-sm">
-                        <img 
-                            src="https://upload.wikimedia.org/wikipedia/commons/5/5b/The_library_of_South_China_Normal_University_in_Shipai_p2.jpg" 
-                            alt="Biblioteca da Universidade Normal do Sul da China em Shipai" 
-                            class="w-full h-64 object-cover"
-                            onerror="this.src='https://placehold.co/800x600/FEF2F2/7F1D1D?text=Biblioteca+Universitaria+na+China'"
-                        >
-                        <div class="p-6 bg-chinaSoft/60 space-y-3">
-                            <span class="font-serif text-lg font-bold text-red-800 block">百年大计，教育为本</span>
-                            <p class="text-sm font-semibold text-chinaInk">
-                                "Para um plano de cem anos, a educação é o alicerce."
-                            </p>
-                            <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                                Instituições como as Universidades Normais — dedicadas à formação gratuita de professores para todo o país — são essenciais para conectar a universalização da base escolar ao desenvolvimento regional e à justiça social.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr class="border-red-100 max-w-6xl mx-auto">
-
-        <!-- SEÇÃO 5: ABA ESPECÍFICA SEPARADA PARA INDICADORES EDUCACIONAIS -->
-        <section id="indicadores" class="max-w-6xl mx-auto px-6 py-16 md:py-24">
-            <div class="max-w-3xl mb-10">
-                <span class="text-xs font-semibold uppercase tracking-widest text-red-700">Panorama Estatístico • Fontes Oficiais & OCDE</span>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 text-chinaInk">
-                    Indicadores Educacionais na China
-                </h2>
-                <p class="mt-4 text-base sm:text-lg text-chinaRedDeep/90 leading-relaxed">
-                    Para quem deseja observar os números que sustentam essa trajetória, reunimos nesta aba os principais dados do Ministério da Educação da China (MOE), da OCDE (PISA) e das séries censitárias. Selecione uma categoria abaixo.
-                </p>
-            </div>
-
-            <!-- Seletor de Abas dos Indicadores -->
-            <div class="flex flex-wrap gap-3 mb-8" role="tablist">
-                <button onclick="selectIndicator('acesso')" id="ind-tab-acesso" class="ind-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-red-800 text-white shadow-sm">
-                    Escala & Acesso
-                </button>
-                <button onclick="selectIndicator('pisa')" id="ind-tab-pisa" class="ind-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-chinaSoft text-chinaRedDeep hover:bg-red-100">
-                    Desempenho PISA (2025)
-                </button>
-                <button onclick="selectIndicator('evolucao')" id="ind-tab-evolucao" class="ind-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-chinaSoft text-chinaRedDeep hover:bg-red-100">
-                    Evolução Histórica & IDH
-                </button>
-                <button onclick="selectIndicator('desigualdades')" id="ind-tab-desigualdades" class="ind-tab px-5 py-3 rounded-xl text-sm font-semibold transition-all bg-chinaSoft text-chinaRedDeep hover:bg-red-100">
-                    Assimetrias Regionais
-                </button>
-            </div>
-
-            <!-- Painel 1: Escala & Acesso -->
-            <div id="ind-panel-acesso" class="ind-panel rounded-2xl border border-red-100 bg-white p-6 sm:p-10 shadow-sm space-y-8">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div class="p-5 rounded-xl bg-chinaSoft/70 border border-red-100">
-                        <span class="text-xs font-semibold uppercase text-red-700">Educação Formal (2025)</span>
-                        <p class="text-2xl sm:text-3xl font-bold text-chinaInk mt-1">280,4 mi</p>
-                        <p class="text-xs text-chinaRedDeep/85 mt-1">Total de estudantes matriculados no maior sistema do mundo.</p>
-                    </div>
-                    <div class="p-5 rounded-xl bg-chinaSoft/70 border border-red-100">
-                        <span class="text-xs font-semibold uppercase text-red-700">Ciclo Obrigatório (2025)</span>
-                        <p class="text-2xl sm:text-3xl font-bold text-chinaInk mt-1">96,1%</p>
-                        <p class="text-xs text-chinaRedDeep/85 mt-1">Taxa de consolidação nos 9 anos compulsórios (156,88 mi de alunos).</p>
-                    </div>
-                    <div class="p-5 rounded-xl bg-chinaSoft/70 border border-red-100">
-                        <span class="text-xs font-semibold uppercase text-red-700">Ensino Superior (2025)</span>
-                        <p class="text-2xl sm:text-3xl font-bold text-chinaInk mt-1">61,3%</p>
-                        <p class="text-xs text-chinaRedDeep/85 mt-1">Taxa bruta de matrícula, somando 48,73 milhões de estudantes.</p>
-                    </div>
-                    <div class="p-5 rounded-xl bg-chinaSoft/70 border border-red-100">
-                        <span class="text-xs font-semibold uppercase text-red-700">Investimento Público</span>
-                        <p class="text-2xl sm:text-3xl font-bold text-chinaInk mt-1">4,02% PIB</p>
-                        <p class="text-xs text-chinaRedDeep/85 mt-1">Orçamento fiscal mantido acima de 4% do PIB há mais de uma década.</p>
-                    </div>
-                </div>
-
-                <div class="overflow-x-auto rounded-xl border border-red-100">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr class="bg-red-800 text-white">
-                                <th class="p-4 font-semibold">Indicador Educacional</th>
-                                <th class="p-4 font-semibold">Dado / Taxa</th>
-                                <th class="p-4 font-semibold">Referência</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-red-100">
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Taxa bruta de matrícula na pré-escola</td>
-                                <td class="p-4 font-bold">92,9%</td>
-                                <td class="p-4 text-chinaRedDeep/80">MOE (2025)</td>
-                            </tr>
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Taxa de matrícula bruta no ensino primário</td>
-                                <td class="p-4 font-bold">99,32%</td>
-                                <td class="p-4 text-chinaRedDeep/80">MOE / UNESCO (2023)</td>
-                            </tr>
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Taxa bruta de matrícula no ensino médio (sênior)</td>
-                                <td class="p-4 font-bold">92,0%</td>
-                                <td class="p-4 text-chinaRedDeep/80">MOE (2025)</td>
-                            </tr>
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Candidatos ao vestibular nacional (Gaokao)</td>
-                                <td class="p-4 font-bold">12,9 milhões</td>
-                                <td class="p-4 text-chinaRedDeep/80">Conselho de Estado (2026)</td>
-                            </tr>
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Taxa geral de alfabetização</td>
-                                <td class="p-4 font-bold">97% (98% homens / 95% mulheres)</td>
-                                <td class="p-4 text-chinaRedDeep/80">Dados Censitários (2020–2023)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Painel 2: Desempenho PISA (2025) -->
-            <div id="ind-panel-pisa" class="ind-panel hidden rounded-2xl border border-red-100 bg-white p-6 sm:p-10 shadow-sm space-y-6">
-                <div class="space-y-2">
-                    <h3 class="text-xl sm:text-2xl font-bold text-chinaInk">Resultados no PISA 2025 (Grupo B-S-J-Z)</h3>
-                    <p class="text-sm sm:text-base text-chinaRedDeep/90 leading-relaxed">
-                        Na avaliação internacional da OCDE para jovens de 15 anos, as quatro jurisdições chinesas participantes — <strong>Pequim, Xangai, Jiangsu e Zhejiang (B-S-J-Z)</strong> — lideraram os rankings globais, embora representem as regiões mais urbanizadas e economicamente desenvolvidas do litoral.
-                    </p>
-                </div>
-
-                <div class="overflow-x-auto rounded-xl border border-red-100">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr class="bg-red-800 text-white">
-                                <th class="p-4 font-semibold">Área Avaliada</th>
-                                <th class="p-4 font-semibold">B-S-J-Z (China)</th>
-                                <th class="p-4 font-semibold">Média OCDE</th>
-                                <th class="p-4 font-semibold">Vantagem</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-red-100">
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Matemática</td>
-                                <td class="p-4 font-bold text-red-800">612 pontos</td>
-                                <td class="p-4">463 pontos</td>
-                                <td class="p-4 font-semibold text-red-700">+149 pontos</td>
-                            </tr>
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Ciências</td>
-                                <td class="p-4 font-bold text-red-800">597 pontos</td>
-                                <td class="p-4">482 pontos</td>
-                                <td class="p-4 font-semibold text-red-700">+115 pontos</td>
-                            </tr>
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Resolução Computacional de Problemas</td>
-                                <td class="p-4 font-bold text-red-800">560 pontos</td>
-                                <td class="p-4">500 pontos</td>
-                                <td class="p-4 font-semibold text-red-700">+60 pontos</td>
-                            </tr>
-                            <tr class="hover:bg-chinaSoft/40">
-                                <td class="p-4 font-medium text-chinaInk">Leitura</td>
-                                <td class="p-4 font-bold text-red-800">527 pontos</td>
-                                <td class="p-4">461 pontos</td>
-                                <td class="p-4 font-semibold text-red-700">+66 pontos</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="p-5 rounded-xl bg-chinaSoft/60 border border-red-100 text-sm text-chinaRedDeep/90 leading-relaxed">
-                    <strong>Nota metodológica:</strong> Em matemática, cerca de 54% dos estudantes do grupo B-S-J-Z atingiram os níveis máximos de proficiência (Níveis 5 e 6), frente a 8% na média da OCDE. Pesquisadores estimam que, se houvesse uma amostra nacional abrangendo todo o interior rural, a média chinesa em matemática ficaria entre 520 e 540 pontos — ainda significativamente acima da média internacional.
-                </div>
-            </div>
-
-            <!-- Painel 3: Evolução Histórica & IDH -->
-            <div id="ind-panel-evolucao" class="ind-panel hidden rounded-2xl border border-red-100 bg-white p-6 sm:p-10 shadow-sm space-y-6">
-                <div class="space-y-2">
-                    <h3 class="text-xl sm:text-2xl font-bold text-chinaInk">A Educação como Motor do Desenvolvimento Humano</h3>
-                    <p class="text-sm sm:text-base text-chinaRedDeep/90 leading-relaxed">
-                        Estudos longitudinais apontam que a expansão da escolaridade foi o principal fator isolado na transição da China para o grupo de países de alto desenvolvimento humano, respondendo por <strong>46,0% da melhoria do IDH nacional</strong> após 2012.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="p-6 rounded-xl bg-chinaSoft/60 border border-red-100 space-y-2">
-                        <span class="text-xs font-bold uppercase text-red-700">Escolaridade Média</span>
-                        <h4 class="text-lg font-bold text-chinaInk">De 5,52 para 9,91 anos</h4>
-                        <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                            A média nacional de anos de estudo saltou de 5,52 (1990) para 7,11 (2000), 8,00 (2010) e alcançou 9,91 anos no censo de 2020.
-                        </p>
-                    </div>
-                    <div class="p-6 rounded-xl bg-chinaSoft/60 border border-red-100 space-y-2">
-                        <span class="text-xs font-bold uppercase text-red-700">Queda do Analfabetismo</span>
-                        <h4 class="text-lg font-bold text-chinaInk">De 22,81% para 2,67%</h4>
-                        <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                            A taxa caiu continuamente desde 1982 (22,81%) e 1990 (15,88%), chegando a 6,72% em 2000 e 2,67% em 2020.
-                        </p>
-                    </div>
-                    <div class="p-6 rounded-xl bg-chinaSoft/60 border border-red-100 space-y-2">
-                        <span class="text-xs font-bold uppercase text-red-700">Equilíbrio de Gênero</span>
-                        <h4 class="text-lg font-bold text-chinaInk">Índice GPI de 1,1</h4>
-                        <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                            No ensino superior, o Índice de Paridade de Gênero atingiu 1,1 em 2023, refletindo leve maioria feminina nas universidades.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Painel 4: Assimetrias Regionais -->
-            <div id="ind-panel-desigualdades" class="ind-panel hidden rounded-2xl border border-red-100 bg-white p-6 sm:p-10 shadow-sm space-y-6">
-                <div class="space-y-2">
-                    <h3 class="text-xl sm:text-2xl font-bold text-chinaInk">Contraste entre Litoral Urbano e Interior Rural</h3>
-                    <p class="text-sm sm:text-base text-chinaRedDeep/90 leading-relaxed">
-                        Quando observados de forma desagregada, os indicadores evidenciam os desafios estruturais que motivam as atuais políticas de interiorização e transferência de recursos.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="p-6 rounded-xl border border-red-100 bg-chinaSoft/40 space-y-2">
-                        <h4 class="font-bold text-chinaInk text-lg">Disparidade entre Províncias (Censo 2020)</h4>
-                        <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                            Enquanto <strong>Pequim</strong> registrou média de 12,64 anos de estudo, analfabetismo de 0,80% e 41,98% de adultos com ensino superior, regiões do oeste como o <strong>Tibete</strong> (6,75 anos médios de estudo) e <strong>Qinghai</strong> (7,94% de analfabetismo) ainda operam em patamares inferiores.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-xl border border-red-100 bg-chinaSoft/40 space-y-2">
-                        <h4 class="font-bold text-chinaInk text-lg">Passivo na População Adulta</h4>
-                        <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                            Como a universalização ocorreu nas últimas décadas, mais de 60% dos adultos entre 25 e 64 anos não possuem ensino médio completo — proporção que inclui mais de dois em cada cinco adultos nas zonas rurais sem o ensino fundamental II completo.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-xl border border-red-100 bg-chinaSoft/40 space-y-2">
-                        <h4 class="font-bold text-chinaInk text-lg">Orçamento por Aluno no Ensino Médio</h4>
-                        <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                            O gasto público por estudante do ensino médio nas áreas rurais chegou a ser cerca de 25% inferior à média nacional, reforçando a importância dos fundos de compensação do governo central.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-xl border border-red-100 bg-chinaSoft/40 space-y-2">
-                        <h4 class="font-bold text-chinaInk text-lg">Qualidade e Empregabilidade Juvenil</h4>
-                        <p class="text-sm text-chinaRedDeep/90 leading-relaxed">
-                            Embora o país forme milhões de graduados anualmente (9,09 milhões em 2021), a diferença de qualidade entre universidades de elite e faculdades locais contribuiu para elevar o desemprego juvenil urbano para acima de 21% em 2023.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
+    <div class="poster-divider" aria-hidden="true"><span>★</span></div>
 
     <!-- ===================================================================== -->
-    <!-- RODAPÉ EM VERMELHO ESCURO / BRANCO                                    -->
+    <!-- SEÇÃO 2: JORNADA ESCOLAR INTERATIVA                                   -->
     <!-- ===================================================================== -->
-    <footer class="border-t border-red-100 bg-white text-chinaRedDeep py-10">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-            <div class="flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-lg bg-red-800 text-white flex items-center justify-center font-serif font-bold">学</span>
-                <span class="font-semibold text-chinaInk">Educação na China</span>
-            </div>
-            <p class="text-chinaRedDeep/75 text-center sm:text-right">
-                Síntese informativa sobre estrutura educacional, sociedade e políticas de equidade.
+    <section id="jornada" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="max-w-3xl mb-10">
+        <span class="kicker-seal">★ Percurso Formativo</span>
+        <h2 class="font-monument text-2xl sm:text-3xl md:text-4xl font-bold uppercase mt-3 text-[var(--ink-main)]">
+          A jornada do estudante ao longo da vida
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed">
+          Clique nas etapas abaixo para explorar de forma tranquila como cada fase acolhe e orienta crianças e jovens chineses.
+        </p>
+      </div>
+
+      <!-- Abas Interativas -->
+      <div class="flex flex-wrap gap-3 mb-8" role="tablist">
+        <button class="poster-tab active" onclick="showStage('infantil', this)">Educação Infantil</button>
+        <button class="poster-tab" onclick="showStage('compulsoria', this)">Anos Compulsórios</button>
+        <button class="poster-tab" onclick="showStage('medio', this)">Ensino Médio e Técnico</button>
+        <button class="poster-tab" onclick="showStage('superior', this)">Ensino Superior</button>
+      </div>
+
+      <!-- Painel da Etapa Selecionada -->
+      <div class="poster-card p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span id="stage-kicker" class="font-monument text-xs uppercase tracking-widest text-[var(--green-banner)] font-bold">
+            Etapa 01 · Primeiros Passos
+          </span>
+          <h3 id="stage-title" class="font-monument text-2xl sm:text-3xl font-bold uppercase text-[var(--ink-main)]">
+            Educação Infantil: Descoberta e Socialização
+          </h3>
+          <p id="stage-desc" class="text-[var(--ink-body)] text-base leading-relaxed">
+            Nos primeiros anos de vida escolar, as crianças desenvolvem hábitos de convivência, linguagem oral, expressão artística e brincadeiras coletivas. Nos últimos anos, o país ampliou fortemente a rede pública para tornar o acolhimento acessível às famílias.
+          </p>
+          <div id="stage-note" class="p-4 bg-[var(--paper-alt)] border-l-4 border-[var(--green-banner)] text-sm sm:text-base text-[var(--ink-main)]">
+            <strong>Destaque humano:</strong> o foco está na curiosidade natural, na música e no aprendizado lúdico antes da alfabetização formal.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="border-2 border-[var(--red-border)] bg-[var(--paper-alt)]">
+            <img
+              id="stage-img"
+              src="https://upload.wikimedia.org/wikipedia/commons/5/54/Dali_Yunnan_China_Dali-University-02.jpg"
+              alt="Campus da Universidade de Dali em Yunnan"
+              class="w-full h-64 sm:h-72 object-cover litho-img"
+              onerror="this.src='https://placehold.co/800x600/EFE2C6/7A080C?text=Jornada+Escolar'"
+            />
+            <figcaption id="stage-caption" class="archive-caption text-xs">
+              Campus da Universidade de Dali em Yunnan.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="poster-divider" aria-hidden="true"><span>★</span></div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 3: QUESTÕES SOCIAIS                                             -->
+    <!-- ===================================================================== -->
+    <section id="social" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="max-w-3xl mb-12">
+        <span class="kicker-seal">★ Desafios Humanos e Urbanos</span>
+        <h2 class="font-monument text-2xl sm:text-3xl md:text-4xl font-bold uppercase mt-3 text-[var(--ink-main)]">
+          Questões sociais no coração do sistema
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed">
+          Um país de dimensões continentais convive com contrastes importantes entre grandes metrópoles litorâneas e comunidades rurais do interior.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Foto NCUT -->
+        <div class="lg:col-span-5">
+          <figure class="poster-card overflow-hidden">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/4/43/North_China_University_of_Technology%2C_south_gate_%2820230222124918%29.jpg"
+              alt="Portão Sul da North China University of Technology"
+              class="w-full h-72 sm:h-80 object-cover litho-img"
+              onerror="this.src='https://placehold.co/800x600/EFE2C6/7A080C?text=North+China+University+of+Technology'"
+            />
+            <figcaption class="archive-caption">
+              <span class="font-monument text-xs uppercase tracking-wider text-[var(--red-rev)] font-bold block mb-1">Arquivo Visual 03 · Pequim</span>
+              Portão Sul da North China University of Technology: símbolo da transição entre a escola básica e a vida acadêmica.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 3 Blocos Sociais -->
+        <div class="lg:col-span-7 space-y-5">
+          <article class="dossier-item">
+            <h3 class="font-monument text-lg sm:text-xl font-bold uppercase text-[var(--ink-main)] mb-1">
+              Entre o Campo e a Cidade
+            </h3>
+            <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+              Enquanto grandes centros dispõem de laboratórios modernos, escolas rurais mais distantes ainda buscam equilibrar infraestrutura e fixação de docentes.
             </p>
+          </article>
+
+          <article class="dossier-item">
+            <h3 class="font-monument text-lg sm:text-xl font-bold uppercase text-[var(--ink-main)] mb-1">
+              O Registro de Domicílio (Hukou) e as Famílias Migrantes
+            </h3>
+            <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+              Milhões de trabalhadores migraram para as cidades em busca de oportunidades. Garantir vaga escolar urbana para seus filhos — ou apoiar as crianças que ficam com os avós no campo — é uma prioridade social constante.
+            </p>
+          </article>
+
+          <article class="dossier-item">
+            <h3 class="font-monument text-lg sm:text-xl font-bold uppercase text-[var(--ink-main)] mb-1">
+              Equilíbrio Emocional e Pressão dos Exames
+            </h3>
+            <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+              Exames tradicionais como o Zhongkao e o Gaokao mobilizam famílias inteiras, despertando debates sobre saúde mental e formas mais amplas de avaliar talentos.
+            </p>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <div class="poster-divider" aria-hidden="true"><span>★</span></div>
 
     <!-- ===================================================================== -->
-    <!-- SCRIPT PARA INTERATIVIDADE SUAVE                                      -->
+    <!-- SEÇÃO 4: POLÍTICAS PARA REDUÇÃO DA DESIGUALDADE                       -->
     <!-- ===================================================================== -->
-    <script>
-        // Dados das etapas educacionais para navegação interativa sem poluição visual
-        const stagesData = {
-            infantil: {
-                badge: "Primeiros Passos • Pré-escola",
-                title: "Descoberta, socialização e preparo inicial",
-                desc: "Antes de iniciar o ensino obrigatório, as crianças frequentam o jardim de infância. Embora não seja uma etapa compulsória, o governo ampliou fortemente a rede pública para garantir que famílias de diferentes rendas tenham acesso a um ambiente estimulante, reduzindo diferenças de aprendizagem logo na entrada da escola primária.",
-                points: [
-                    "Foco em brincadeiras educativas, expressão artística e convivência em grupo.",
-                    "Expansão de unidades públicas e regulamentação de mensalidades para apoiar as famílias."
-                ],
-                img: "https://upload.wikimedia.org/wikipedia/commons/5/54/Dali_Yunnan_China_Dali-University-02.jpg",
-                alt: "Campus da Universidade de Dali em Yunnan, rodeado pela natureza"
-            },
-            obrigatoria: {
-                badge: "Base Universal • Ciclo Obrigatório e Gratuito",
-                title: "A educação compulsória como direito de todos",
-                desc: "Composta pelo ensino primário e pelo secundário júnior, essa etapa é totalmente gratuita e obrigatória em todo o país. A matrícula é organizada pela proximidade da residência para evitar seleções precoces e assegurar que todas as crianças concluam a formação fundamental.",
-                points: [
-                    "Currículo equilibrado entre língua chinesa, matemática, ciências, artes, esportes e trabalho prático.",
-                    "Política de livros didáticos gratuitos e apoio alimentar para comunidades rurais."
-                ],
-                img: "https://upload.wikimedia.org/wikipedia/commons/8/8a/China_University_of_Labor_Relations_%2820230222115349%29.jpg",
-                alt: "Instituição educacional e formação cidadã na China"
-            },
-            medio: {
-                badge: "Transição Juvenil • Zhongkao e Escolas Técnicas",
-                title: "A escolha entre o caminho acadêmico e o profissionalizante",
-                desc: "Ao concluir a educação compulsória, os jovens realizam o exame regional Zhongkao. Esse momento divide os caminhos entre o ensino médio regular — voltado à preparação universitária — e as escolas técnicas e vocacionais, que oferecem qualificação prática direta para o mundo do trabalho.",
-                points: [
-                    "Modernização das escolas técnicas com foco em tecnologia, sustentabilidade e serviços.",
-                    "Esforços recentes para integrar avaliações contínuas e reduzir a ansiedade dos exames."
-                ],
-                img: "https://upload.wikimedia.org/wikipedia/commons/4/43/North_China_University_of_Technology%2C_south_gate_%2820230222124918%29.jpg",
-                alt: "Portão Sul da Universidade de Tecnologia do Norte da China"
-            },
-            superior: {
-                badge: "Ensino Superior • Gaokao e Pesquisa",
-                title: "O Gaokao e a expansão das universidades",
-                desc: "O acesso às universidades ocorre principalmente pelo Gaokao, o tradicional exame nacional que simboliza o mérito pelo estudo. Nas últimas décadas, a China ampliou drasticamente o acesso ao ensino superior, criando desde cursos tecnológicos curtos até grandes centros de pesquisa científica.",
-                points: [
-                    "Programas de bolsas, empréstimos estudantis e isenções para evitar a evasão por motivos financeiros.",
-                    "Cotas específicas e cooperação entre regiões para levar jovens do interior às grandes universidades."
-                ],
-                img: "https://upload.wikimedia.org/wikipedia/commons/5/5b/The_library_of_South_China_Normal_University_in_Shipai_p2.jpg",
-                alt: "Biblioteca da Universidade Normal do Sul da China"
-            }
-        };
+    <section id="equidade" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="max-w-3xl mb-12">
+        <span class="kicker-seal">★ Inclusão e Bem-Estar</span>
+        <h2 class="font-monument text-2xl sm:text-3xl md:text-4xl font-bold uppercase mt-3 text-[var(--ink-main)]">
+          Políticas adotadas para reduzir desigualdades
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed">
+          Ao longo das últimas décadas, o Estado chinês implementou programas voltados a garantir que a origem geográfica ou financeira não limite o futuro dos jovens.
+        </p>
+      </div>
 
-        // Função para alternar abas da jornada educacional
-        function selectStage(stageKey) {
-            const data = stagesData[stageKey];
-            if (!data) return;
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- 3 Blocos de Políticas -->
+        <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+          <article class="dossier-item-green">
+            <h3 class="font-monument text-lg sm:text-xl font-bold uppercase text-[var(--ink-main)] mb-1">
+              Gratuidade Universal e Apoio Rural
+            </h3>
+            <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+              A educação básica obrigatória tornou-se totalmente isenta de taxas, com entrega gratuita de livros didáticos e subsídios de alimentação e moradia para estudantes de regiões rurais.
+            </p>
+          </article>
 
-            // Atualiza estilos dos botões
-            document.querySelectorAll('.stage-tab').forEach(btn => {
-                btn.classList.remove('bg-red-800', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-chinaSoft', 'text-chinaRedDeep');
-            });
-            const activeBtn = document.getElementById('tab-' + stageKey);
-            activeBtn.classList.remove('bg-chinaSoft', 'text-chinaRedDeep');
-            activeBtn.classList.add('bg-red-800', 'text-white', 'shadow-sm');
+          <article class="dossier-item-green">
+            <h3 class="font-monument text-lg sm:text-xl font-bold uppercase text-[var(--ink-main)] mb-1">
+              Política de "Dupla Redução"
+            </h3>
+            <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+              Para aliviar o cansaço dos estudantes e o peso financeiro sobre os pais, o governo limitou o excesso de deveres de casa e regulou o mercado privado de aulas particulares, fortalecendo atividades culturais no contraturno escolar.
+            </p>
+          </article>
 
-            // Atualiza textos e imagem
-            document.getElementById('stage-badge').textContent = data.badge;
-            document.getElementById('stage-title').textContent = data.title;
-            document.getElementById('stage-desc').textContent = data.desc;
+          <article class="dossier-item-green">
+            <h3 class="font-monument text-lg sm:text-xl font-bold uppercase text-[var(--ink-main)] mb-1">
+              Formação Gratuita de Professores e Cotas Regionais
+            </h3>
+            <p class="text-[var(--ink-body)] text-sm sm:text-base leading-relaxed">
+              Universidades normais oferecem licenciaturas gratuitas para docentes que atuam no interior, acompanhadas de cotas universitárias que ampliam o acesso de jovens de províncias do oeste chinês.
+            </p>
+          </article>
+        </div>
 
-            const pointsContainer = document.getElementById('stage-points');
-            pointsContainer.innerHTML = data.points.map(point => `
-                <li class="flex items-start gap-2.5">
-                    <span class="text-red-700 font-bold">•</span>
-                    <span>${point}</span>
-                </li>
-            `).join('');
+        <!-- Foto Biblioteca SCNU -->
+        <div class="lg:col-span-5 order-1 lg:order-2">
+          <figure class="poster-card-green overflow-hidden">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/5/5b/The_library_of_South_China_Normal_University_in_Shipai_p2.jpg"
+              alt="Biblioteca da South China Normal University em Shipai"
+              class="w-full h-72 sm:h-80 object-cover litho-img"
+              onerror="this.src='https://placehold.co/800x600/EFE2C6/1D5B34?text=South+China+Normal+University'"
+            />
+            <figcaption class="archive-caption border-t-2 border-[var(--green-banner)]">
+              <span class="font-hanzi text-base font-bold text-[var(--red-rev)] block">百年大计，教育为本</span>
+              <span class="text-xs sm:text-sm block mt-1">
+                Biblioteca da South China Normal University (Shipai): formação gratuita de professores para todas as regiões do país.
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-            const imgEl = document.getElementById('stage-img');
-            imgEl.src = data.img;
-            imgEl.alt = data.alt;
-        }
+    <div class="poster-divider" aria-hidden="true"><span>★</span></div>
 
-        // Função para alternar abas da seção de Indicadores Educacionais
-        function selectIndicator(indKey) {
-            document.querySelectorAll('.ind-tab').forEach(btn => {
-                btn.classList.remove('bg-red-800', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-chinaSoft', 'text-chinaRedDeep');
-            });
-            const activeBtn = document.getElementById('ind-tab-' + indKey);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-chinaSoft', 'text-chinaRedDeep');
-                activeBtn.classList.add('bg-red-800', 'text-white', 'shadow-sm');
-            }
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 5: ABA EXCLUSIVA — INDICADORES EDUCACIONAIS                     -->
+    <!-- ===================================================================== -->
+    <section id="indicadores" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+      <div class="max-w-3xl mb-10">
+        <span class="kicker-seal">★ Dados e Evidências Oficiais</span>
+        <h2 class="font-monument text-2xl sm:text-3xl md:text-4xl font-bold uppercase mt-3 text-[var(--ink-main)]">
+          Indicadores Educacionais da China
+        </h2>
+        <p class="mt-3 text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed">
+          Explore os principais números oficiais que retratam a escala do sistema, o desempenho internacional, a evolução histórica e os desafios regionais.
+        </p>
+      </div>
 
-            document.querySelectorAll('.ind-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-            const activePanel = document.getElementById('ind-panel-' + indKey);
-            if (activePanel) {
-                activePanel.classList.remove('hidden');
-            }
-        }
+      <div class="poster-card p-5 sm:p-8">
+        <!-- Sub-abas dos Indicadores -->
+        <div class="flex flex-wrap gap-3 pb-6 mb-7 border-b-2 border-[var(--red-border)]" role="tablist">
+          <button class="poster-tab ind-tab active" onclick="showIndicatorTab('escala', this)">Escala & Acesso</button>
+          <button class="poster-tab ind-tab" onclick="showIndicatorTab('pisa', this)">Desempenho PISA 2025</button>
+          <button class="poster-tab ind-tab" onclick="showIndicatorTab('historico', this)">Evolução & IDH</button>
+          <button class="poster-tab ind-tab" onclick="showIndicatorTab('regional', this)">Assimetrias Regionais</button>
+        </div>
 
-        // Controle do menu responsivo em dispositivos móveis
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    </script>
+        <!-- SUB-ABA 1: ESCALA & ACESSO -->
+        <div id="ind-escala" class="ind-pane space-y-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="honor-kpi">
+              <div class="text-xs uppercase tracking-wider text-[#F7C217] font-monument font-semibold">
+                <span class="honor-kpi-star">★</span>Educação Formal (2025)
+              </div>
+              <div class="font-monument text-3xl font-bold mt-1 text-white">280,4 mi</div>
+              <p class="text-xs text-[#FFF5DC] mt-1">Total de estudantes na educação formal</p>
+            </div>
+
+            <div class="honor-kpi">
+              <div class="text-xs uppercase tracking-wider text-[#F7C217] font-monument font-semibold">
+                <span class="honor-kpi-star">★</span>Ciclo Obrigatório (2025)
+              </div>
+              <div class="font-monument text-3xl font-bold mt-1 text-white">96,1%</div>
+              <p class="text-xs text-[#FFF5DC] mt-1">Conclusão da educação compulsória de 9 anos</p>
+            </div>
+
+            <div class="honor-kpi">
+              <div class="text-xs uppercase tracking-wider text-[#F7C217] font-monument font-semibold">
+                <span class="honor-kpi-star">★</span>Ensino Superior (2025)
+              </div>
+              <div class="font-monument text-3xl font-bold mt-1 text-white">61,3%</div>
+              <p class="text-xs text-[#FFF5DC] mt-1">Taxa bruta de matrícula no ensino superior</p>
+            </div>
+
+            <div class="honor-kpi">
+              <div class="text-xs uppercase tracking-wider text-[#F7C217] font-monument font-semibold">
+                <span class="honor-kpi-star">★</span>Investimento Fiscal (2024)
+              </div>
+              <div class="font-monument text-3xl font-bold mt-1 text-white">4,02%</div>
+              <p class="text-xs text-[#FFF5DC] mt-1">Investimento público em relação ao PIB</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Indicador</th>
+                  <th>Valor / Taxa</th>
+                  <th>Referência</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold">Estudantes na educação compulsória (1º ao 9º ano)</td>
+                  <td class="font-bold text-[var(--red-rev)]">156,88 milhões</td>
+                  <td>2025</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Taxa bruta de matrícula na pré-escola</td>
+                  <td class="font-bold text-[var(--red-rev)]">92,9%</td>
+                  <td>2025</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Taxa bruta de matrícula no ensino médio</td>
+                  <td class="font-bold text-[var(--red-rev)]">92,0%</td>
+                  <td>2025</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Estudantes no ensino superior</td>
+                  <td class="font-bold text-[var(--red-rev)]">48,73 milhões</td>
+                  <td>2025</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Inscritos no vestibular nacional (Gaokao)</td>
+                  <td class="font-bold text-[var(--red-rev)]">12,9 milhões</td>
+                  <td>2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 2: DESEMPENHO PISA 2025 -->
+        <div id="ind-pisa" class="ind-pane hidden space-y-6">
+          <p class="text-sm sm:text-base text-[var(--ink-muted)]">
+            Resultados do <strong>PISA 2025</strong> referentes às quatro jurisdições participantes (Pequim, Xangai, Jiangsu e Zhejiang — grupo <strong>B-S-J-Z</strong>), comparados à média da OCDE:
+          </p>
+          <div class="overflow-x-auto">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Área Avaliada</th>
+                  <th>China (B-S-J-Z)</th>
+                  <th>Média OCDE</th>
+                  <th>Diferença</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold">Matemática</td>
+                  <td class="font-bold text-[var(--red-rev)]">612 pontos</td>
+                  <td>463 pontos</td>
+                  <td class="font-bold text-[var(--green-banner)]">+149 pontos</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Ciências</td>
+                  <td class="font-bold text-[var(--red-rev)]">597 pontos</td>
+                  <td>482 pontos</td>
+                  <td class="font-bold text-[var(--green-banner)]">+115 pontos</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Resolução Computacional de Problemas</td>
+                  <td class="font-bold text-[var(--red-rev)]">560 pontos</td>
+                  <td>500 pontos</td>
+                  <td class="font-bold text-[var(--green-banner)]">+60 pontos</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Leitura</td>
+                  <td class="font-bold text-[var(--red-rev)]">527 pontos</td>
+                  <td>461 pontos</td>
+                  <td class="font-bold text-[var(--green-banner)]">+66 pontos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 3: EVOLUÇÃO & IDH -->
+        <div id="ind-historico" class="ind-pane hidden space-y-7">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="honor-kpi">
+              <div class="text-xs uppercase tracking-wider text-[#F7C217] font-monument font-semibold">
+                <span class="honor-kpi-star">★</span>Escolaridade Média (2020)
+              </div>
+              <div class="font-monument text-3xl font-bold mt-1 text-white">9,91 anos</div>
+              <p class="text-xs text-[#FFF5DC] mt-1">Era de 5,52 anos no censo de 1990</p>
+            </div>
+
+            <div class="honor-kpi">
+              <div class="text-xs uppercase tracking-wider text-[#F7C217] font-monument font-semibold">
+                <span class="honor-kpi-star">★</span>Analfabetismo (2020)
+              </div>
+              <div class="font-monument text-3xl font-bold mt-1 text-white">2,67%</div>
+              <p class="text-xs text-[#FFF5DC] mt-1">Queda contínua desde 22,81% em 1982</p>
+            </div>
+
+            <div class="honor-kpi">
+              <div class="text-xs uppercase tracking-wider text-[#F7C217] font-monument font-semibold">
+                <span class="honor-kpi-star">★</span>Impacto no IDH (Pós-2012)
+              </div>
+              <div class="font-monument text-3xl font-bold mt-1 text-white">46,0%</div>
+              <p class="text-xs text-[#FFF5DC] mt-1">Peso da educação no crescimento do IDH chinês</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Ano Censitário</th>
+                  <th>Anos Médios de Escolaridade</th>
+                  <th>Taxa de Analfabetismo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold">1990</td>
+                  <td>5,52 anos</td>
+                  <td>15,88%</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">2000</td>
+                  <td>7,11 anos</td>
+                  <td>6,72%</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">2010</td>
+                  <td>8,00 anos</td>
+                  <td>4,08%</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">2020</td>
+                  <td class="font-bold text-[var(--red-rev)]">9,91 anos</td>
+                  <td class="font-bold text-[var(--green-banner)]">2,67%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 4: ASSIMETRIAS REGIONAIS -->
+        <div id="ind-regional" class="ind-pane hidden space-y-6">
+          <p class="text-sm sm:text-base text-[var(--ink-muted)]">
+            Contrastes entre metrópoles do leste e províncias do oeste segundo o <strong>Censo Demográfico de 2020</strong>:
+          </p>
+          <div class="overflow-x-auto">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Região / Província</th>
+                  <th>Escolaridade Média</th>
+                  <th>Analfabetismo / Observação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold">Pequim (Leste Urbano)</td>
+                  <td class="font-bold text-[var(--red-rev)]">12,64 anos</td>
+                  <td>0,80% de analfabetismo</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Xangai (Leste Urbano)</td>
+                  <td class="font-bold text-[var(--red-rev)]">11,81 anos</td>
+                  <td>1,61% de analfabetismo</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Qinghai (Oeste)</td>
+                  <td class="font-bold">8,85 anos</td>
+                  <td>7,94% de analfabetismo</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold">Tibete (Oeste)</td>
+                  <td class="font-bold">6,75 anos</td>
+                  <td>33,83% da população com ciclo compulsório concluído</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- RODAPÉ EM FORMATO DE FAIXA DE SLOGAN DE CARTAZ HISTÓRICO                -->
+  <!-- ======================================================================= -->
+  <footer class="slogan-footer py-10 px-4 sm:px-6 text-center">
+    <div class="max-w-5xl mx-auto space-y-3">
+      <div class="font-hanzi text-3xl sm:text-4xl md:text-5xl font-black tracking-widest">
+        <span style="color: var(--green-banner);">教育兴国</span>
+        <span style="color: var(--red-rev);" class="mx-2">·</span>
+        <span style="color: var(--red-rev);">百年大计</span>
+      </div>
+      <p class="font-monument uppercase tracking-widest text-sm sm:text-base font-bold text-[var(--ink-main)]">
+        "Fortalecer a Nação pela Educação — Um Projeto para Séculos"
+      </p>
+      <p class="text-xs sm:text-sm text-[var(--ink-muted)] pt-2">
+        Educação na China — Síntese Cultural, Social e Estatística • Projeto Apresentativo
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- SCRIPT DE INTERATIVIDADE (ABAS, TEMAS E ACESSIBILIDADE)                 -->
+  <!-- ======================================================================= -->
+  <script>
+    // Dados das 4 etapas da Jornada Escolar
+    const stages = {
+      infantil: {
+        kicker: "Etapa 01 · Primeiros Passos",
+        title: "Educação Infantil: Descoberta e Socialização",
+        desc: "Nos primeiros anos de vida escolar, as crianças desenvolvem hábitos de convivência, linguagem oral, expressão artística e brincadeiras coletivas. Nos últimos anos, o país ampliou fortemente a rede pública para tornar o acolhimento acessível às famílias.",
+        note: "<strong>Destaque humano:</strong> o foco está na curiosidade natural, na música e no aprendizado lúdico antes da alfabetização formal.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/5/54/Dali_Yunnan_China_Dali-University-02.jpg",
+        caption: "Campus da Universidade de Dali em Yunnan."
+      },
+      compulsoria: {
+        kicker: "Etapa 02 · Base Universal e Gratuita",
+        title: "Educação Compulsória: Base Universal e Gratuita",
+        desc: "Compreende seis anos de ensino primário e três anos de secundário júnior. É gratuita e obrigatória em todo o território, combinando língua chinesa, matemática, ciências, artes, educação física e atividades práticas.",
+        note: "<strong>Destaque humano:</strong> busca assegurar que nenhuma criança fique para trás, fortalecendo laços de solidariedade entre colegas.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/0/09/Guangzhou_Tianhe_Huanan_Ligong_Daxue_2024-01-03_14.53.15.jpg",
+        caption: "Campus em Tianhe, Guangzhou."
+      },
+      medio: {
+        kicker: "Etapa 03 · Transição e Especialização",
+        title: "Ensino Médio: Caminhos Acadêmicos e Vocacionais",
+        desc: "Após o nono ano, os jovens seguem para o ensino médio regular, voltado ao preparo universitário, ou para escolas técnicas e vocacionais, conectadas diretamente às indústrias, serviços e tecnologias verdes.",
+        note: "<strong>Destaque humano:</strong> o ensino técnico vem sendo modernizado para oferecer prestígio profissional e pontes com a universidade.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/8/8a/China_University_of_Labor_Relations_%2820230222115349%29.jpg",
+        caption: "China University of Labor Relations."
+      },
+      superior: {
+        kicker: "Etapa 04 · Ciência, Pesquisa e Futuro",
+        title: "Ensino Superior: Pesquisa, Inovação e Futuro",
+        desc: "Com dezenas de milhões de universitários, o ensino superior chinês impulsiona a ciência, a engenharia, as humanidades e a transição ecológica, contando com programas de bolsas e apoio estudantil para jovens de baixa renda.",
+        note: "<strong>Destaque humano:</strong> universidades funcionam como polos de intercâmbio cultural e desenvolvimento regional.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/5/5b/The_library_of_South_China_Normal_University_in_Shipai_p2.jpg",
+        caption: "Biblioteca da South China Normal University (Shipai)."
+      }
+    };
+
+    // Alternar abas da Jornada Escolar
+    function showStage(key, btn) {
+      document.querySelectorAll('#jornada .poster-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const s = stages[key];
+      if (!s) return;
+      document.getElementById('stage-kicker').textContent = s.kicker;
+      document.getElementById('stage-title').textContent = s.title;
+      document.getElementById('stage-desc').textContent = s.desc;
+      document.getElementById('stage-note').innerHTML = s.note;
+      document.getElementById('stage-img').src = s.img;
+      document.getElementById('stage-img').alt = s.caption;
+      document.getElementById('stage-caption').textContent = s.caption;
+    }
+
+    // Alternar sub-abas dos Indicadores Educacionais
+    function showIndicatorTab(tabId, btn) {
+      document.querySelectorAll('.ind-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.ind-pane').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('ind-' + tabId);
+      if (target) target.classList.remove('hidden');
+    }
+
+    // Controle de Temas de Acessibilidade
+    function setTheme(themeName, btn) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    // Controle de Tamanho de Fonte (A-, A, A+)
+    let currentFontScale = 1;
+    function changeFont(delta) {
+      currentFontScale = Math.min(1.25, Math.max(0.85, +(currentFontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', currentFontScale);
+    }
+
+    function resetFont() {
+      currentFontScale = 1;
+      document.documentElement.style.setProperty('--font-scale', 1);
+    }
+
+    // Menu Mobile
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
 </body>
 </html>
+```
